@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Jendra Kurniawan — Fotografer</title>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+  <!-- Icons -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg: #ffffff;
+      --accent: #ff6a00;      /* oranye */
+      --accent-600: #ff7a23;
+      --muted: #6b7280;
+      --card: #fff7f1;
+      --text: #1f2937;
+      --glass: rgba(255,106,0,0.06);
+      --maxw: 1100px;
+      --radius: 14px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, Arial;
+      color:var(--text);
+      background: linear-gradient(180deg,#fff,#fffaf6);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      scroll-behavior:smooth;
+      line-height:1.5;
+    }
+    a{color:inherit}
+    img{max-width:100%; display:block}
+
+    /* NAVBAR */
+    header{
+      position:sticky; top:0; z-index:110;
+      background:rgba(255,255,255,0.92);
+      backdrop-filter: blur(6px);
+      box-shadow: 0 4px 18px rgba(15,23,42,0.05);
+    }
+    .nav-inner{
+      max-width:var(--maxw); margin:0 auto; padding:0.8rem 1rem;
+      display:flex; align-items:center; justify-content:space-between; gap:1rem;
+    }
+    .brand{display:flex;align-items:center;gap:.6rem;text-decoration:none}
+    .logo-mark{
+      width:44px;height:44px;border-radius:10px;
+      background:linear-gradient(135deg,var(--accent),var(--accent-600));
+      display:flex;align-items:center;justify-content:center;color:white;font-weight:700;
+      font-family: "Playfair Display", serif;font-size:1.05rem; box-shadow:0 6px 18px rgba(255,106,0,0.18);
+    }
+    .brand-text{display:flex;flex-direction:column;font-size:.95rem}
+    .brand-text .name{font-weight:700}
+    nav.main-nav{display:flex;gap:1rem;align-items:center}
+    nav.main-nav a{
+      padding:.45rem .6rem;border-radius:8px;color:var(--text);text-decoration:none;font-weight:600;font-size:.95rem;
+      transition: all .18s ease;
+    }
+    nav.main-nav a:hover{background:var(--glass); transform:translateY(-2px); color:var(--accent-600)}
+    .menu-toggle{display:none;background:none;border:0;font-size:1.2rem;color:var(--accent-600);cursor:pointer}
+
+    /* HERO (HTML image) */
+    .hero{
+      max-width:var(--maxw); margin:1.6rem auto; padding:1.6rem;
+      display:grid; grid-template-columns: 1fr 420px; gap:1.2rem; align-items:center;
+    }
+    .hero-left{
+      padding:1.4rem;
+      background:linear-gradient(180deg,#fff,#fff7f2);
+      border-radius:var(--radius); box-shadow:0 10px 30px rgba(15,23,42,0.06);
+    }
+    .hero-left h1{
+      margin:0; font-family: "Playfair Display", serif; font-weight:700; font-size:2.1rem; color:var(--accent-600);
+    }
+    .hero-left p{margin:.6rem 0 0;color:var(--muted)}
+    .role{margin-top:.8rem;font-weight:600;color:var(--text)}
+    .cta{margin-top:1rem;display:flex;gap:.7rem;flex-wrap:wrap}
+    .btn{
+      padding:.6rem .9rem;border-radius:10px;border:0;cursor:pointer;font-weight:700;
+      display:inline-flex;gap:.6rem;align-items:center;justify-content:center; box-shadow:0 10px 24px rgba(255,106,0,0.08)
+    }
+    .btn-primary{background:linear-gradient(90deg,var(--accent),var(--accent-600)); color:white}
+    .btn-outline{background:transparent;border:1px solid rgba(15,23,42,0.06); color:var(--accent-600)}
+
+    /* hero-right using img element */
+    .hero-right{
+      border-radius:var(--radius); overflow:hidden; display:flex; align-items:center; justify-content:center;
+      min-height:220px; background: linear-gradient(180deg, rgba(255,106,0,0.04), rgba(255,255,255,0.02));
+      position:relative;
+    }
+    .hero-img{
+      width:100%; height:100%; object-fit:cover; border-radius:var(--radius);
+      box-shadow: 0 12px 36px rgba(15,23,42,0.08);
+      transition: transform .45s cubic-bezier(.2,.9,.2,1);
+    }
+    .hero-right:hover .hero-img{ transform: scale(1.03) }
+
+    /* STATS / SKILLS */
+    .skills{max-width:var(--maxw); margin:.4rem auto 1.2rem; padding:0 1rem; display:flex;gap:1rem;flex-wrap:wrap;justify-content:center}
+    .skill-card{flex:1 1 200px; background:linear-gradient(180deg,#fff,#fff7f0); border-radius:12px; padding:.9rem; text-align:center; box-shadow:0 8px 22px rgba(15,23,42,0.04);}
+    .skill-card h4{margin:.2rem 0 .4rem;color:var(--accent-600)}
+    .skill-card p{margin:0;color:var(--muted);font-size:.95rem}
+
+    /* GALLERY */
+    .section-title{max-width:var(--maxw);margin:1.2rem auto .6rem;padding:0 1rem;font-weight:700;color:var(--accent-600)}
+    .gallery{max-width:var(--maxw); margin:0 auto 2rem; padding:1rem; display:grid; grid-template-columns: repeat(auto-fit,minmax(200px,1fr)); gap:12px;}
+    .photo-card{position:relative; overflow:hidden; border-radius:10px; cursor:pointer; background:#f8f6f4; min-height:140px;}
+    .photo-card img{width:100%; height:100%; object-fit:cover; display:block; transition: transform .45s ease}
+    .photo-card:hover img{ transform:scale(1.06) }
+    .photo-caption{position:absolute; left:10px; bottom:10px; right:10px; background: linear-gradient(180deg, rgba(15,23,42,0.0), rgba(15,23,42,0.35)); color:white; padding:.5rem .6rem; border-radius:8px; font-size:.95rem;}
+
+    /* Lightbox */
+    .lightbox{display:none; position:fixed; inset:0; z-index:140; align-items:center; justify-content:center; background: rgba(0,0,0,0.65);}
+    .lightbox.open{ display:flex; }
+    .lightbox-card{ max-width:1100px; width:95%; background: white; border-radius:12px; overflow:hidden; display:grid; grid-template-columns: 1fr 360px; gap:0; max-height:90vh }
+    .lightbox img{ width:100%; height:100%; object-fit:contain; background:#000 }
+    .lightbox-side{ padding:1rem; overflow:auto; background:#fff }
+    .lightbox-side h3{ margin-top:0; color:var(--accent-600) }
+    .lightbox-side p{ color:var(--muted) }
+    .lightbox-close{ position:absolute; top:18px; right:18px; z-index:150; background:transparent; border:0; color:white; font-size:1.6rem; cursor:pointer; }
+
+    /* CONTACT */
+    .contact{ max-width:var(--maxw); margin:0 auto 3rem; padding:1rem; }
+    .contact .card{ border-radius:12px; padding:1.2rem; background:linear-gradient(180deg,#fff,#fff7f0); box-shadow:0 10px 30px rgba(15,23,42,0.04); display:flex; gap:1rem; flex-wrap:wrap; align-items:center; justify-content:space-between; }
+    .socials{display:flex; gap:.8rem; align-items:center}
+    .socials a{display:inline-flex; width:44px; height:44px; border-radius:10px; align-items:center; justify-content:center; background:var(--accent); color:white; text-decoration:none}
+    .socials a.instagram{ background: linear-gradient(45deg,#f77737,#c32aa3) }
+    .socials a.email{ background: #3b82f6 }
+    .contact .info{ color:var(--muted) }
+
+    footer{ text-align:center; padding:1rem; color:var(--muted); font-size:.95rem }
+
+    #scrollTopBtn{ position:fixed; right:18px; bottom:18px; width:46px; height:46px; border-radius:10px; border:0; background:linear-gradient(135deg,var(--accent),var(--accent-600)); color:white; font-size:1.1rem; cursor:pointer; box-shadow:0 10px 30px rgba(255,106,0,0.18); z-index:200; display:none; }
+
+    /* Responsive */
+    @media (max-width:1000px){
+      .hero{grid-template-columns:1fr; padding:.6rem}
+      .hero-right{order:-1;min-height:200px}
+      .lightbox-card{ grid-template-columns: 1fr; }
+    }
+    @media (max-width:560px){
+      .brand-text{ display:none }
+      nav.main-nav{ display:none }
+      .menu-toggle{ display:block }
+      .hero-left h1{ font-size:1.6rem }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="nav-inner" id="top">
+      <a href="#" class="brand" aria-label="Jendra Kurniawan — Home">
+        <span class="logo-mark">JK</span>
+        <div class="brand-text">
+          <span class="name">Jendra Kurniawan</span>
+          <small style="color:var(--muted)">Fotografer</small>
+        </div>
+      </a>
+
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="#top">Home</a>
+        <a href="#gallery">Portfolio</a>
+        <a href="#about">Tentang</a>
+        <a href="#contact">Kontak</a>
+      </nav>
+
+      <button class="menu-toggle" id="mobileToggle" aria-expanded="false" aria-label="Toggle menu"><i class="fa-solid fa-bars"></i></button>
+    </div>
+  </header>
+
+  <!-- HERO (gambar dimasukkan DI SINI via <img>) -->
+  <section class="hero" role="region" aria-label="Hero">
+    <div class="hero-left">
+      <h1>Jendra Kurniawan</h1>
+      <p>Fotografer profesional — memotret momen, cerita, dan emosi dengan sentuhan hangat oranye.</p>
+      <div class="role">Spesialis: Wedding • Portrait • Lifestyle</div>
+
+      <div class="cta">
+        <button class="btn btn-primary" id="btn-contact">Pesan Sesi Foto</button>
+        <a href="#gallery" class="btn btn-outline">Lihat Portofolio</a>
+      </div>
+    </div>
+
+    <!-- FOTO PROFIL: pastikan file ada di assets/fotoprofil.png -->
+    <div class="hero-right" aria-hidden="false">
+      <img src="fotoprofil.png" alt="Jendra Kurniawan — Foto Profil" class="hero-img">
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section class="skills" aria-label="Keahlian">
+    <div class="skill-card">
+      <h4>Wedding Photography</h4>
+      <p>Dokumentasi penuh emosi: candid & posed.</p>
+    </div>
+    <div class="skill-card">
+      <h4>Portrait</h4>
+      <p>Editorial & natural light portrait.</p>
+    </div>
+    <div class="skill-card">
+      <h4>Photo Editing</h4>
+      <p>Color grading profesional & retouch halus.</p>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <h2 class="section-title">Portfolio Terbaru</h2>
+  <section id="gallery" class="gallery" aria-label="Galeri foto">
+    <!-- ganti path gambar di folder assets sesuai file -->
+    <div class="photo-card" tabindex="0" data-src="folio1.png" data-title="Pernikahan — Malam Hujan" data-desc="Dokumentasi candid memanfaatkan lampu kota.">
+      <img src="folio1.png" alt="Pernikahan — Malam Hujan">
+      <div class="photo-caption">Pernikahan — Malam Hujan</div>
+    </div>
+    <div class="photo-card" tabindex="0" data-src="folio2.png" data-title="Portrait — Senja" data-desc="Portrait outdoor memakai golden hour.">
+      <img src="folio2.png" alt="Portrait — Senja">
+      <div class="photo-caption">Portrait — Senja</div>
+    </div>
+    <div class="photo-card" tabindex="0" data-src="folio3.png" data-title="Lifestyle — Jalan" data-desc="Moment perjalanan & storytelling.">
+      <img src="folio3.png" alt="Lifestyle — Jalan">
+      <div class="photo-caption">Lifestyle — Jalan</div>
+    </div>
+    <div class="photo-card" tabindex="0" data-src="folio4.png" data-title="Editorial — Studio" data-desc="Studio shoot dengan lighting dramatis.">
+      <img src="folio4.png" alt="Editorial — Studio">
+      <div class="photo-caption">Editorial — Studio</div>
+    </div>
+  </section>
+
+  <!-- LIGHTBOX -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-hidden="true" aria-label="Lightbox foto">
+    <button class="lightbox-close" id="lbClose" aria-label="Tutup lightbox"><i class="fa-solid fa-xmark"></i></button>
+    <div class="lightbox-card" role="document">
+      <div class="lb-media" id="lbMedia" style="background:#000;display:flex;align-items:center;justify-content:center">
+        <img id="lbImage" src="" alt="">
+      </div>
+      <aside class="lightbox-side">
+        <h3 id="lbTitle">Judul Foto</h3>
+        <p id="lbDesc" style="color:var(--muted)">Deskripsi singkat foto.</p>
+        <div style="margin-top:1rem">
+          <button id="lbPrev" class="btn btn-outline" aria-label="Sebelumnya"><i class="fa-solid fa-chevron-left"></i> Sebelumnya</button>
+          <button id="lbNext" class="btn btn-primary" aria-label="Berikutnya">Berikutnya <i class="fa-solid fa-chevron-right"></i></button>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <section id="about" style="max-width:var(--maxw); margin:1.2rem auto; padding:1rem;" aria-label="Tentang">
+    <div class="section" style="display:flex; gap:1rem; align-items:center; flex-wrap:wrap;">
+      <div style="flex:1; min-width:240px">
+        <h3 style="margin-top:0; color:var(--accent-600); font-family: 'Playfair Display', serif;">Tentang Jendra</h3>
+        <p style="margin:0;color:var(--muted)">Saya Jendra Kurniawan, fotografer dengan pengalaman 7+ tahun dalam wedding & portrait. Fokus pada storytelling dan emosi, saya membantu menangkap momen berharga Anda menjadi kenangan yang abadi.</p>
+      </div>
+      <div style="min-width:220px; text-align:center;">
+        <strong>Langganan Paket</strong>
+        <div style="margin-top:.5rem;color:var(--muted)">Paket pre-wedding, wedding full-day, & portrait studio</div>
+        <div style="margin-top:.8rem">
+          <button class="btn btn-primary" id="btn-book">Booking Sekarang</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="contact" aria-label="Kontak & Sosial">
+    <div class="card">
+      <div>
+        <h3 style="margin:.2rem 0; color:var(--accent-600)">Hubungi & RSVP</h3>
+        <div class="info contact-info" style="color:var(--muted);">
+          Tel/WA: <a href="https://wa.me/6281234567890" target="_blank">+62 812 3456 7890</a><br>
+          Email: <a href="mailto:hi@jendrak.com">hi@jendrak.com</a>
+        </div>
+      </div>
+
+      <div style="display:flex; gap:.6rem; align-items:center;">
+        <div class="socials" role="navigation" aria-label="Sosial media">
+          <a class="email" href="mailto:hi@jendrak.com" title="Email"><i class="fa-solid fa-envelope"></i></a>
+          <a class="instagram" href="https://instagram.com/username" target="_blank" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a style="background:#25d366" href="https://wa.me/6281234567890" target="_blank" title="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    © <span id="year"></span> Jendra Kurniawan — All rights reserved.
+  </footer>
+
+  <button id="scrollTopBtn" aria-label="Kembali ke atas"><i class="fa-solid fa-arrow-up"></i></button>
+
+  <script>
+    // year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // mobile nav toggle
+    const mobileToggle = document.getElementById('mobileToggle');
+    const mainNav = document.querySelector('nav.main-nav');
+    mobileToggle?.addEventListener('click', ()=>{
+      const shown = mainNav.style.display === 'flex';
+      mainNav.style.display = shown ? 'none' : 'flex';
+      mobileToggle.setAttribute('aria-expanded', String(!shown));
+    });
+
+    // Lightbox
+    const cards = Array.from(document.querySelectorAll('.photo-card'));
+    const lb = document.getElementById('lightbox');
+    const lbImage = document.getElementById('lbImage');
+    const lbTitle = document.getElementById('lbTitle');
+    const lbDesc = document.getElementById('lbDesc');
+    const lbPrev = document.getElementById('lbPrev');
+    const lbNext = document.getElementById('lbNext');
+    const lbClose = document.getElementById('lbClose');
+
+    let currentIndex = 0;
+    const items = cards.map(c => ({
+      src: c.dataset.src,
+      title: c.dataset.title,
+      desc: c.dataset.desc,
+      thumb: c.querySelector('img')?.src || ''
+    }));
+
+    function openLightbox(i){
+      if(!items[i]) return;
+      currentIndex = i;
+      lbImage.src = items[i].src;
+      lbImage.alt = items[i].title || 'Foto';
+      lbTitle.textContent = items[i].title || '';
+      lbDesc.textContent = items[i].desc || '';
+      lb.classList.add('open');
+      lb.setAttribute('aria-hidden','false');
+      document.body.style.overflow = 'hidden';
+      lbClose.focus();
+    }
+    function closeLightbox(){
+      lb.classList.remove('open');
+      lb.setAttribute('aria-hidden','true');
+      document.body.style.overflow = '';
+    }
+    cards.forEach((card, idx) => {
+      card.addEventListener('click', ()=> openLightbox(idx));
+      card.addEventListener('keydown', (e)=> { if(e.key === 'Enter'|| e.key === ' ') openLightbox(idx); });
+    });
+
+    lbClose.addEventListener('click', closeLightbox);
+    lbPrev.addEventListener('click', ()=> openLightbox((currentIndex-1 + items.length) % items.length));
+    lbNext.addEventListener('click', ()=> openLightbox((currentIndex+1) % items.length));
+    lb.addEventListener('click', (e) => { if(e.target === lb) closeLightbox(); });
+    document.addEventListener('keydown', (e)=>{ if(lb.classList.contains('open')){ if(e.key === 'Escape') closeLightbox(); if(e.key === 'ArrowLeft') lbPrev.click(); if(e.key === 'ArrowRight') lbNext.click(); } });
+
+    // scroll top
+    const scrollBtn = document.getElementById('scrollTopBtn');
+    function handleScroll(){ if(window.scrollY > 300) scrollBtn.style.display = 'block'; else scrollBtn.style.display = 'none'; }
+    handleScroll();
+    window.addEventListener('scroll', handleScroll);
+    scrollBtn.addEventListener('click', ()=> window.scrollTo({top:0, behavior:'smooth'}));
+
+    // CTA handlers
+    document.getElementById('btn-contact').addEventListener('click', ()=> { document.getElementById('contact').scrollIntoView({behavior:'smooth', block:'center'}); });
+    document.getElementById('btn-book').addEventListener('click', ()=> { window.open('https://wa.me/6281234567890?text=Saya%20ingin%20memesan%20sesi%20foto', '_blank'); });
+
+    // small focus-outline helper
+    (function(){ function handleFirstTab(e){ if(e.key === 'Tab'){ document.body.classList.add('user-is-tabbing'); window.removeEventListener('keydown', handleFirstTab); } } window.addEventListener('keydown', handleFirstTab); })();
+  </script>
+</body>
+</html>
